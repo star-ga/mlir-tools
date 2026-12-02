@@ -4,6 +4,8 @@
 
 # MLIR Tools
 
+Developed by STARGA, Inc. (https://star.ga)
+
 Pre-built `mlir-opt` and `mlir-translate` from the LLVM project, for the
 optional MLIR backend of the [MIND](https://mindlang.dev) compiler (`mindc`).
 Each release is built from a signed, checksum-pinned LLVM source release by one
