@@ -2,15 +2,11 @@
 
 MLIR Tools supplies pinned `mlir-opt` and `mlir-translate` builds for the optional MLIR backend of the MIND compiler (`mindc`). Each new release comes from a pinned LLVM source release by one script. This file lists the planned work of this repository. The README states what exists today.
 
-## Pinned tool releases for the level gate (2026-12-01)
+## Pinned and checksum-verified tool releases for the level gate (2026-12-01)
 
 Status: Proposed; implementation and validation pending.
 
-Based on recent research. Documentation only. No code of this section exists. No performance claim. Existing release steps and pins do not change. The native backend needs nothing from this repository.
-
-### Pinned and checksum-verified tool releases for the level gate (2026-12-01)
-
-Status: Proposed; implementation and validation pending.
+Based on recent research. No performance claim. Existing release steps and pins do not change. The native backend needs nothing from this repository.
 
 It follows the entries "Determinism and optimizer gate pack (2026-12-01)" and "Float fusion policy and bit-equal function versions (2026-12-01)" of the compiler roadmap (2026-12-01).
 
