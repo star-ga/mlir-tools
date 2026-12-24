@@ -17,16 +17,16 @@ script that you can run yourself.
   `mindc build --backend native` lowers MIND straight to an x86-64 ELF with no
   MLIR, LLVM or clang involved, so it needs nothing from this repository. The
   MLIR backend is still needed for code the native backend does not lower yet
-  (floats, tensors, GPU). In mindc 0.10.4 the `--backend` flag defaults to
-  `native` on x86-64 Linux, so pass `--backend mlir` when you need the MLIR
-  backend. On any other host, always pass `--backend mlir`.
+  (for example `sqrt`, tensors, GPU). In mindc 0.10.6 the `--backend` flag
+  defaults to `native` on x86-64 Linux, so pass `--backend mlir` when you need
+  the MLIR backend. On any other host, always pass `--backend mlir`.
 - **Latest LLVM: 23.1.3.** The build is pinned and verified (`versions.txt`).
   Its release assets appear on the
   [releases page](https://github.com/star-ga/mlir-tools/releases) once the
   *Build MLIR Tools* workflow has run for `23.1.3`. Until then the newest
   published release is `llvmorg-21.1.8`.
 - **MIND CI tests the MLIR backend with LLVM 23 (latest) and LLVM 20 (oldest
-  supported)**, as of mindc 0.10.4. Both lines are pinned here: `23.1.3` and
+  supported)**, as of mindc 0.10.6. Both lines are pinned here: `23.1.3` and
   `20.1.8`.
 
 ## Which tools for which mindc
