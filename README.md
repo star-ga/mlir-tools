@@ -8,8 +8,9 @@ Developed by STARGA, Inc. (https://star.ga)
 
 Pre-built `mlir-opt` and `mlir-translate` from the LLVM project, for the
 optional MLIR backend of the [MIND](https://mindlang.dev) compiler (`mindc`).
-Each release is built from a signed, checksum-pinned LLVM source release by one
-script that you can run yourself.
+The build uses a signed, checksum-pinned LLVM source release and one script that
+you can run yourself. Two older releases came from an earlier workflow without
+these checks: see [Earlier releases](#earlier-releases).
 
 ## Status
 
@@ -174,8 +175,13 @@ workflow:
 
 - verifies the source once;
 - builds every selected platform from the same script;
-- publishes `llvmorg-<version>` with the archives and `SHA256SUMS`;
-- records a GitHub build-provenance attestation for each archive.
+- records a GitHub build-provenance attestation for each archive, in a job that
+  runs only GitHub's own actions;
+- publishes `llvmorg-<version>` with the archives and `SHA256SUMS`, and stops if
+  that tag exists already.
+
+Every action in the workflow is named by a full commit id.
+`tests/release_rules_test.sh` checks these rules and runs before each build.
 
 | Platform | Runner |
 |----------|--------|
