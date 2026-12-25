@@ -32,6 +32,25 @@ expect 1 "another party's action in a job that writes is refused" "$root/scripts
 expect 0 "a pinned platform action may write" "$root/scripts/check-workflows.sh" "$tmp/own-writes"
 expect 0 "a pinned action of another party may read" "$root/scripts/check-workflows.sh" "$tmp/other-reads"
 
+publish() { # publish NAME STEP...: a job that may write, with these run lines
+  local name="$1"; shift
+  mkdir -p "$tmp/$name"
+  { printf 'jobs:\n  one:\n    permissions:\n      contents: write\n    steps:\n'; printf '      - run: %s\n' "$@"; } >"$tmp/$name/w.yml"
+}
+check='./scripts/check-tag-free.sh "$url" "$tag"'
+publish unchecked 'gh release create "$tag" dist/*'
+publish late 'gh release create "$tag" dist/*' "$check"
+publish noted "true # $check" 'gh release create "$tag" dist/*'
+publish checked "$check" 'gh release create "$tag" dist/*'
+expect 1 "a release with no tag check is refused" "$root/scripts/check-workflows.sh" "$tmp/unchecked"
+expect 1 "a tag check after the release is refused" "$root/scripts/check-workflows.sh" "$tmp/late"
+expect 1 "a tag check in a comment does not count" "$root/scripts/check-workflows.sh" "$tmp/noted"
+expect 0 "a release after the tag check passes" "$root/scripts/check-workflows.sh" "$tmp/checked"
+
+mkdir -p "$tmp/bare"
+grep -v 'check-tag-free\.sh' "$root/.github/workflows/build-mlir.yml" >"$tmp/bare/build-mlir.yml"
+expect 1 "the release workflow without its tag checks is refused" "$root/scripts/check-workflows.sh" "$tmp/bare"
+
 git init -q "$tmp/repo"
 git -C "$tmp/repo" -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m one
 git -C "$tmp/repo" tag llvmorg-1.0.0
