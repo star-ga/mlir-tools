@@ -12,7 +12,7 @@ on:
         required: true
         default: 'all'
       release:
-        description: 'Publish a GitHub release (only when platforms is "all")'
+        description: 'Publish a GitHub release (only from main, and when platforms is "all")'
         type: boolean
         default: true
 

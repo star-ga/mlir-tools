@@ -4,7 +4,7 @@
 #   2. a job that may write or sign runs only actions of the platform owner (actions/*);
 #   3. a job that makes a release asks first, with check-tag-free.sh, whether the tag is free. When other jobs run before it,
 #      the first job of the file asks too, so that a release that will be refused does not start the long builds;
-#   4. a failure of a step counts: no continue-on-error, and no "||" behind the tag check;
+#   4. a failure of a step counts: no continue-on-error, and nothing chained to the tag check;
 #   5. each file has a permissions block for all its jobs. One-line maps are refused, because these rules read line by line.
 # Usage: check-workflows.sh [DIR]
 set -euo pipefail
@@ -34,10 +34,10 @@ awk '
   in_jobs && /^  [A-Za-z0-9_-]+:/ { close_job(); jobs++; job = $1; sub(/:$/, "", job); FILENAME_OF_JOB = FILENAME }
   in_jobs && /:[[:space:]]*write(-all)?([[:space:]]|$)/ { writes = 1 }
   { code = $0; sub(/[[:space:]]#.*/, "", code) }
-  code ~ /^[[:space:]]*(-[[:space:]]+)?(permissions|uses):[[:space:]]*[{]/ || code ~ /[{][^}]*uses:/ { print FILENAME ":" FNR ": a one-line map"; bad = 1 }
+  code ~ /^[[:space:]]*(-[[:space:]]+)?(permissions|uses):[[:space:]]*[{][^}]*[a-z]/ || code ~ /[{][^}]*uses:/ { print FILENAME ":" FNR ": a one-line map"; bad = 1 }
   code ~ /continue-on-error:/ { print FILENAME ":" FNR ": a step whose failure does not count"; bad = 1 }
-  code ~ /check-tag-free\.sh/ && code ~ /[|][|]/ { print FILENAME ":" FNR ": a tag check whose failure does not count"; bad = 1 }
-  code ~ /check-tag-free\.sh/ { checked = 1 }
+  code ~ /check-tag-free\.sh/ && code ~ /[|&]/ { print FILENAME ":" FNR ": a tag check whose failure does not count"; bad = 1 }
+  code ~ /^[[:space:]]*(-[[:space:]]+)?(run:[[:space:]]*)?\.\/scripts\/check-tag-free\.sh/ { checked = 1 }
   code ~ /gh[[:space:]]+release[[:space:]]+create/ { releases = 1 }
   code ~ /gh[[:space:]]+release[[:space:]]+create/ && !checked { print FILENAME ":" FNR ": a release with no tag check before it"; bad = 1 }
   /^[[:space:]]*(-[[:space:]]+)?uses:/ {

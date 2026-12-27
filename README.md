@@ -170,8 +170,8 @@ The script refuses any version that is not in `versions.txt`.
 
 Go to **Actions → Build MLIR Tools → Run workflow** and enter a pinned version.
 You can also choose a subset of platforms; such a run only uploads workflow
-artifacts, and a release is published only when all platforms are built. The
-workflow:
+artifacts. A release is published only from `main` and only when all platforms
+are built. The workflow:
 
 - verifies the source once;
 - builds every selected platform from the same script;
